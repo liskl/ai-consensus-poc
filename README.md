@@ -36,6 +36,33 @@ A distributed AI consensus system where a "brain" orchestrator supervises multip
 - **WebSocket Streaming**: Live updates of all agent communication
 - **Kubernetes Native**: Single Deployment with replicas for easy scaling
 
+## Screenshots
+
+### Dashboard - Idle State
+Initial view with brain and child nodes connected, ready to receive tasks.
+
+![Dashboard Idle](docs/images/dashboard-idle.png)
+
+### Dashboard - Processing Task
+Task in progress with children actively processing subtasks.
+
+![Dashboard Processing](docs/images/dashboard-processing.png)
+
+### Dashboard - Multi-Iteration Consensus
+Multiple iterations as the brain refines questions to reach consensus.
+
+![Dashboard Iteration](docs/images/dashboard-iteration.png)
+
+### Dashboard - Task Completed
+Final consensus reached with synthesized result displayed.
+
+![Dashboard Completed](docs/images/dashboard-completed.png)
+
+### Child Configuration Dialog
+Click on a child node to configure its Claude model.
+
+![Child Config Dialog](docs/images/child-config-dialog.png)
+
 ## Prerequisites
 
 - Go 1.23+
