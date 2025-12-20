@@ -1,0 +1,7 @@
+# SOPS configuration for encrypting secrets
+creation_rules:
+  # Rule for Kubernetes secrets
+  - path_regex: k8s\/.*\.yaml$
+    kms: arn:aws:kms:us-east-1:339843249992:key/0c92f82e-c9c2-4d2d-a1d5-e7f8414365d4
+    #aws_profile: AdministratorAccess-339843249992  # Comment out when using env credentials
+    encrypted_regex: ^(data|stringData)$

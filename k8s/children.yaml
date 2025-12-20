@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: child
+  namespace: consensus
+  labels:
+    app: child
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: child
+  template:
+    metadata:
+      labels:
+        app: child
+    spec:
+      containers:
+      - name: child
+        image: consensus-child:v5
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8081
+          name: http
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: PORT
+          value: "8081"
+        - name: BRAIN_URL
+          value: "http://brain:8080"
+        - name: HEARTBEAT_INTERVAL
+          value: "10s"
+        - name: ANTHROPIC_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: claude-secrets
+              key: ANTHROPIC_API_KEY
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8081
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: child
+  namespace: consensus
+spec:
+  clusterIP: None
+  ports:
+  - port: 8081
+    targetPort: 8081
+  selector:
+    app: child

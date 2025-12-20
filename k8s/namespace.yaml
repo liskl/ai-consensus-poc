@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: consensus
+  labels:
+    app.kubernetes.io/name: consensus
+    app.kubernetes.io/part-of: ai-consensus-poc
